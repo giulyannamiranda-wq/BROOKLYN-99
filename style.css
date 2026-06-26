@@ -1,0 +1,112 @@
+/* ==========================================================================
+   DESIGN SYSTEM (PRETO & AMARELO - SEM IMAGENS)
+   ========================================================================== */
+:root {
+    --color-bg: #0a0a0a;
+    --color-surface: #141414;
+    --color-primary: #fee100; /* Amarelo Marcante B99 */
+    --color-text: #ffffff;
+    --color-text-muted: #b3b3b3;
+    --color-contrast-border: transparent;
+    --spacing-sm: 0.5rem;
+    --spacing-md: 1rem;
+    --spacing-lg: 2rem;
+    --radius: 6px;
+    --font-base: system-ui, -apple-system, sans-serif;
+    --font-scale: 1rem;
+}
+
+body.high-contrast {
+    --color-bg: #000000;
+    --color-surface: #000000;
+    --color-primary: #ffff00;
+    --color-text: #ffffff;
+    --color-text-muted: #ffffff;
+    --color-contrast-border: #ffffff;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-base);
+    font-size: var(--font-scale);
+    line-height: 1.6;
+}
+
+/* Acessibilidade */
+.sr-only-focusable {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0;
+}
+.sr-only-focusable:focus {
+    position: fixed; top: 10px; left: 10px; background: var(--color-primary); color: #000; padding: var(--spacing-md); z-index: 9999; border-radius: var(--radius);
+}
+*:focus-visible { outline: 3px solid var(--color-primary); outline-offset: 3px; }
+
+/* Header */
+.main-header {
+    background-color: #000000; border-bottom: 3px solid var(--color-primary); padding: var(--spacing-md); position: sticky; top: 0; z-index: 100;
+}
+.header-container {
+    display: flex; flex-direction: column; gap: var(--spacing-md); max-width: 1200px; margin: 0 auto; align-items: center;
+}
+.logo { font-size: 2rem; font-weight: 900; letter-spacing: -1px; }
+.highlight { color: #000; background-color: var(--color-primary); padding: 0 var(--spacing-sm); border-radius: 4px; }
+
+.accessibility-bar { display: flex; gap: var(--spacing-sm); }
+.accessibility-bar button {
+    background: transparent; border: 1px solid var(--color-primary); color: var(--color-primary); padding: var(--spacing-sm) var(--spacing-md); cursor: pointer; border-radius: var(--radius); font-weight: bold;
+}
+.accessibility-bar button:hover { background: var(--color-primary); color: #000; }
+
+/* Hero Textual */
+.hero-section { padding: 4rem var(--spacing-md); max-width: 800px; margin: 0 auto; text-align: center; }
+.hero-text h2 { font-size: 4rem; font-weight: 900; color: var(--color-primary); margin-bottom: var(--spacing-sm); }
+.cta-tagline { font-size: 1.5rem; font-weight: bold; color: #fff; margin-bottom: var(--spacing-md); }
+
+/* Seções Gerais */
+.stories-section, .seasons-section, .characters-section { max-width: 1200px; margin: var(--spacing-lg) auto; padding: var(--spacing-md); }
+.section-title { font-size: 2rem; border-left: 5px solid var(--color-primary); padding-left: var(--spacing-sm); margin-bottom: var(--spacing-lg); letter-spacing: -0.5px; }
+
+/* Sistema de Abas */
+[role="tablist"] { display: flex; gap: var(--spacing-sm); border-bottom: 2px solid var(--color-surface); }
+[role="tab"] {
+    background: var(--color-surface); color: var(--color-text); border: 1px solid var(--color-contrast-border); border-bottom: none; padding: var(--spacing-md); cursor: pointer; border-radius: var(--radius) var(--radius) 0 0; font-weight: bold;
+}
+[role="tab"][aria-selected="true"] { background: var(--color-primary); color: #000; }
+[role="tabpanel"] { background: var(--color-surface); padding: var(--spacing-lg); border-radius: 0 0 var(--radius) var(--radius); border: 1px solid var(--color-contrast-border); }
+[role="tabpanel"] h3 { margin-bottom: var(--spacing-md); color: var(--color-primary); }
+
+/* COMPONENTE: NOVO ACORDEÃO (Temporadas) */
+.accordion-item {
+    background: var(--color-surface); margin-bottom: var(--spacing-md); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--color-contrast-border);
+}
+.accordion-trigger {
+    width: 100%; text-align: left; background: none; border: none; color: #fff; padding: var(--spacing-md) var(--spacing-lg); font-size: 1.2rem; font-weight: bold; cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+}
+.accordion-trigger:hover { background-color: #222; }
+.accordion-trigger .icon { color: var(--color-primary); transition: transform 0.2s; }
+.accordion-trigger[aria-expanded="true"] .icon { transform: rotate(180deg); }
+.accordion-content {
+    padding: 0 var(--spacing-lg); max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out, padding 0.3s ease-out; color: var(--color-text-muted);
+}
+.accordion-content p { padding-bottom: var(--spacing-md); }
+.ep-highlight { color: var(--color-primary); font-weight: bold; display: block; margin-top: var(--spacing-sm); }
+
+/* Grid Personagens */
+.characters-grid { display: grid; grid-template-columns: 1fr; gap: var(--spacing-lg); }
+.char-card { background-color: var(--color-surface); border-radius: var(--radius); border: 1px solid var(--color-contrast-border); padding: var(--spacing-md); }
+.char-name { color: var(--color-primary); font-size: 1.3rem; margin-bottom: var(--spacing-sm); }
+.badge { background: #000; color: var(--color-primary); border: 1px solid var(--color-primary); padding: 2px 6px; font-size: 0.8rem; border-radius: 4px; margin-left: 5px; }
+
+/* Animações */
+.reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.4s, transform 0.4s; }
+.reveal.active { opacity: 1; transform: translateY(0); }
+
+.main-footer { text-align: center; padding: var(--spacing-lg); background-color: #000; border-top: 1px solid var(--color-surface); color: var(--color-text-muted); }
+
+@media (min-width: 768px) {
+    .header-container { flex-direction: row; justify-content: space-between; }
+    .characters-grid { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+}

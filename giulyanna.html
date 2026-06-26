@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brooklyn Nine-Nine - Guia Completo de Temporadas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <a href="#conteudo-principal" class="sr-only-focusable">Saltar para o conteúdo principal</a>
+
+    <header class="main-header">
+        <div class="header-container">
+            <h1 class="logo">BROOKLYN <span class="highlight">99</span></h1>
+            
+            <div class="accessibility-bar" role="toolbar" aria-label="Ferramentas de Acessibilidade">
+                <button id="btn-contrast" aria-label="Alternar Alto Contraste">Alto Contraste</button>
+                <button id="btn-font-decrease" aria-label="Diminuir texto">A-</button>
+                <button id="btn-font-increase" aria-label="Aumentar texto">A+</button>
+            </div>
+        </div>
+    </header>
+
+    <main id="conteudo-principal">
+        
+        <section class="hero-section" aria-label="Destaque do Show">
+            <div class="hero-text reveal active">
+                <h2>NINE-NINE!</h2>
+                <p class="cta-tagline">Descubra a delegacia mais icônica da televisão.</p>
+                <p>Procurando uma comédia inteligente, rápida e com episódios que prendem do início ao fim? **Brooklyn Nine-Nine** acompanha o brilhante e imaturo detetive Jake Peralta e sua equipe enquanto solucionam crimes reais sob o comando do robótico Capitão Raymond Holt. Prepare-se para se apaixonar pelo elenco e maratonar todas as temporadas!</p>
+            </div>
+        </section>
+
+        <section class="stories-section reveal active" aria-labelledby="title-stories">
+            <h2 id="title-stories" class="section-title">Grandes Arcos Históricos</h2>
+            
+            <div class="tabs-container">
+                <div role="tablist" aria-label="Histórias marcantes">
+                    <button role="tab" aria-selected="true" aria-controls="panel-holt" id="tab-holt">
+                        O Legado do Capitão Holt
+                    </button>
+                    <button role="tab" aria-selected="false" aria-controls="panel-peralta-amy" id="tab-peralta-amy" tabindex="-1">
+                        Jake & Amy: De Rivais a Amor da Vida
+                    </button>
+                </div>
+
+                <div role="tabpanel" id="panel-holt" aria-labelledby="tab-holt">
+                    <h3>Raymond Holt: Quebrando Barreiras com Elegância</h3>
+                    <p>Ao assumir o comando da 99ª delegacia, Raymond Holt enfrentou o preconceito por ser o primeiro capitão negro e abertamente homossexual da NYPD. Sua postura ultra-séria, vocabulário refinado e total ausência de expressões faciais criam os momentos mais geniais do show, provando que ele é a mente brilhante e a figura paterna que une todo o grupo.</p>
+                </div>
+
+                <div role="tabpanel" id="panel-peralta-amy" aria-labelledby="tab-peralta-amy" hidden>
+                    <h3>Toit Nups: A Evolução Perfeita</h3>
+                    <p>O que começou com uma aposta infantil de quem prendia mais criminosos transformou-se em um dos romances mais saudáveis e amados da história das séries. Jake Peralta (caótico e genial) e Amy Santiago (perfeccionista e viciada em binders) apoiam o crescimento um do outro, entregando piadas internas inesquecíveis e uma parceria inabalável.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="seasons-section reveal active" aria-labelledby="title-seasons">
+            <h2 id="title-seasons" class="section-title">O Guia de Temporadas (O que esperar)</h2>
+            <div class="accordion-container" id="seasons-accordion">
+                </div>
+        </section>
+
+        <section class="characters-section reveal active" aria-labelledby="title-characters">
+            <h2 id="title-characters" class="section-title">Conheça os Detetives</h2>
+            <div id="characters-container" class="characters-grid"></div>
+        </section>
+
+    </main>
+
+    <footer class="main-footer">
+        <p>&copy; 2026 Brooklyn Nine-Nine Fanpage. Escolha sua temporada e comece a assistir agora!</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
